@@ -12,12 +12,25 @@ export default {
         panel: 'var(--color-panel)',
         primary: '#6366F1',
         secondary: '#8B5CF6',
-        accent: '#06B6D4',
+        accent: 'var(--color-accent)',
         muted: 'var(--color-muted)',
         line: 'var(--color-line)',
       },
       borderRadius: {
-        brand: '20px',
+        brand: '8px',
+      },
+      textColor: {
+        white: 'var(--color-text-strong)',
+        'zinc-50': 'var(--color-text-strong)',
+        'zinc-200': 'var(--color-text-soft)',
+        'zinc-300': 'var(--color-text-soft)',
+        'zinc-400': 'var(--color-text-muted)',
+        'zinc-950': 'var(--color-page-bg)',
+      },
+      backgroundColor: {
+        white: 'rgb(var(--color-action-rgb) / <alpha-value>)',
+        'zinc-50': 'rgb(var(--color-action-rgb) / <alpha-value>)',
+        'zinc-200': 'rgb(var(--color-action-hover-rgb) / <alpha-value>)',
       },
       boxShadow: {
         glow: 'var(--shadow-glow)',

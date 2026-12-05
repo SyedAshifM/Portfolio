@@ -5,7 +5,7 @@ import { Link } from 'react-scroll';
 import { portfolio } from '../data/portfolio';
 import { useTheme } from '../hooks/useTheme';
 
-const navItems = ['Home', 'About', 'Skills', 'Experience', 'Projects', 'Contact'];
+const navItems = ['Home', 'Projects', 'Experience', 'About', 'Skills', 'Contact'];
 
 export const Navbar = () => {
   const [open, setOpen] = useState(false);
@@ -49,6 +49,8 @@ export const Navbar = () => {
     return (
       <Link
         key={item}
+        href={`#${sectionId}`}
+        aria-current={isActive ? 'location' : undefined}
         to={sectionId}
         smooth
         offset={-84}
@@ -74,7 +76,7 @@ export const Navbar = () => {
         }`}
         aria-label="Primary navigation"
       >
-        <Link to="home" smooth duration={500} className="cursor-pointer text-xl font-bold text-white" aria-label="Go to home">
+        <Link href="#home" to="home" smooth duration={500} className="cursor-pointer text-xl font-bold text-white" aria-label="Go to home">
           {portfolio.shortName}
         </Link>
         <div className="hidden items-center gap-7 lg:flex">{navItems.map(navLink)}</div>

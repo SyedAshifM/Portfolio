@@ -6,20 +6,18 @@ import { Hero } from './sections/Hero';
 import { Navbar } from './sections/Navbar';
 import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
-import { useLenis } from './hooks/useLenis';
 
 const App = () => {
-  useLenis();
 
   return (
     <>
       <Navbar />
       <main>
         <Hero />
+        <Projects />
+        <Experience />
         <About />
         <Skills />
-        <Experience />
-        <Projects />
         <Contact />
       </main>
       <Footer />

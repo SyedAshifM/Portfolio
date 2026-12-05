@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2, Github, Linkedin, Mail, MapPin, Send, type LucideIcon } from 'lucide-react';
-import { ChangeEvent, FormEvent, useState } from 'react';
+import { type FormEvent, useState } from 'react';
 import { Section } from '../components/Section';
 import { portfolio } from '../data/portfolio';
 import { fadeUp } from '../utils/motion';
@@ -12,7 +12,7 @@ export const Contact = () => {
   const [success, setSuccess] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
 
-  const clearFieldError = (field: keyof Errors) => (_event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const clearFieldError = (field: keyof Errors) => () => {
     setErrors((currentErrors) => {
       if (!currentErrors[field]) return currentErrors;
       const nextErrors = { ...currentErrors };
@@ -39,7 +39,6 @@ export const Contact = () => {
       const body = encodeURIComponent(`Name: ${values.name}\nEmail: ${values.email}\n\nMessage:\n${values.message}`);
       window.location.href = `mailto:${portfolio.email}?subject=${subject}&body=${body}`;
       setSuccess(true);
-      event.currentTarget.reset();
       window.setTimeout(() => setSuccess(false), 3500);
     }
   };
@@ -76,25 +75,25 @@ export const Contact = () => {
             <label className="grid gap-2 text-sm font-medium text-zinc-200">
               Name
               <input name="name" className="field" aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? 'name-error' : undefined} onChange={clearFieldError('name')} />
-              {errors.name && <span id="name-error" className="text-xs text-red-300">{errors.name}</span>}
+              {errors.name && <span id="name-error" className="form-error text-xs">{errors.name}</span>}
             </label>
             <label className="grid gap-2 text-sm font-medium text-zinc-200">
               Email
               <input name="email" type="email" className="field" aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? 'email-error' : undefined} onChange={clearFieldError('email')} />
-              {errors.email && <span id="email-error" className="text-xs text-red-300">{errors.email}</span>}
+              {errors.email && <span id="email-error" className="form-error text-xs">{errors.email}</span>}
             </label>
           </div>
           <label className="mt-5 grid gap-2 text-sm font-medium text-zinc-200">
             Message
             <textarea name="message" rows={6} className="field resize-none" aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? 'message-error' : undefined} onChange={clearFieldError('message')} />
-            {errors.message && <span id="message-error" className="text-xs text-red-300">{errors.message}</span>}
+            {errors.message && <span id="message-error" className="form-error text-xs">{errors.message}</span>}
           </label>
           <button type="submit" className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 focus:outline-none focus:ring-2 focus:ring-accent sm:w-auto">
             <Send size={17} /> Send Message
           </button>
           {success && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-5 flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-200">
-              <CheckCircle2 size={18} /> Your email app is opening with the message ready to send.
+              <CheckCircle2 size={18} /> Continue in your email app to send. Your message is kept here.
             </motion.div>
           )}
         </motion.form>

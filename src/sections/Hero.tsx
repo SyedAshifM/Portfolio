@@ -1,67 +1,40 @@
-import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
-import { ArrowDown, Download, Sparkles } from 'lucide-react';
-import { Link } from 'react-scroll';
-import { Button } from '../components/Button';
+import { useEffect, useState } from 'react';
+import { ArrowDownRight, Download } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
-import { fadeLeft, fadeUp } from '../utils/motion';
+
+const stack = 'React & TypeScript / Python & FastAPI';
 
 export const Hero = () => {
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const spotlight = useMotionTemplate`radial-gradient(520px circle at ${mouseX}px ${mouseY}px, rgba(99,102,241,0.18), transparent 42%)`;
+  const [typed, setTyped] = useState(0);
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setTyped((count) => Math.min(count + 1, stack.length)), 55);
+    const finish = window.setTimeout(() => window.clearInterval(timer), stack.length * 55 + 100);
+    return () => { window.clearInterval(timer); window.clearTimeout(finish); };
+  }, []);
 
   return (
-    <section
-      id="home"
-      className="relative min-h-screen overflow-hidden px-5 pb-20 pt-32 sm:px-8 lg:px-10"
-      onMouseMove={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-        mouseX.set(event.clientX - rect.left);
-        mouseY.set(event.clientY - rect.top);
-      }}
-    >
-      <motion.div className="pointer-events-none absolute inset-0" style={{ background: spotlight }} />
-      <div className="blob left-[8%] top-28 bg-primary/30" />
-      <div className="blob right-[10%] top-44 bg-accent/20 animation-delay-2000" />
-      <div className="blob bottom-20 left-[45%] bg-secondary/20 animation-delay-4000" />
-      <div className="relative mx-auto grid min-h-[calc(100vh-9rem)] max-w-7xl items-center gap-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
-        <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.7, ease: 'easeOut' }} className="min-w-0 max-w-3xl">
-          <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-line bg-white/[0.04] px-4 py-2 text-sm text-zinc-300 shadow-card backdrop-blur">
-            <Sparkles size={16} className="text-accent" /> Available for full-stack product work
-          </div>
-          <p className="mb-3 text-lg font-medium text-zinc-300">Hello, I'm</p>
-          <h1 className="text-balance text-[clamp(3.5rem,15vw,4.5rem)] font-bold leading-[0.95] text-white sm:text-7xl lg:text-8xl">
-            {portfolio.name}
-          </h1>
-          <div className="mt-5 max-w-3xl text-[clamp(1.9rem,7vw,2.75rem)] font-semibold leading-tight text-transparent sm:text-4xl">
-            <span className="typing-gradient inline-block bg-brand-gradient bg-clip-text">{portfolio.role}</span>
-          </div>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-zinc-300 sm:text-xl">{portfolio.intro}</p>
-          <div className="mt-10 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
-            <Link to="projects" smooth offset={-84} duration={600} className="inline-flex min-h-12 w-full cursor-pointer items-center justify-center rounded-full bg-zinc-50 px-5 text-sm font-semibold text-zinc-950 shadow-glow transition hover:bg-white sm:w-auto">
-              View Projects
-            </Link>
-            <Button href={portfolio.resume} download variant="secondary" className="w-full sm:w-auto">
-              <Download size={17} /> Download Resume
-            </Button>
-          </div>
-        </motion.div>
-        <motion.div initial="hidden" animate="visible" variants={fadeLeft} transition={{ duration: 0.7, delay: 0.12, ease: 'easeOut' }} className="relative mx-auto w-[min(82vw,22rem)] max-w-[520px] sm:w-full">
-          <motion.div animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: 'linear' }} className="absolute -inset-2 rounded-full bg-brand-gradient opacity-80 blur-sm sm:-inset-4" />
-          <div className="relative rounded-full border border-white/15 bg-ink p-2 shadow-glow sm:p-3">
-            <div className="aspect-square overflow-hidden rounded-full bg-panel">
-              <img src={portfolio.profileImage} alt="Professional portrait of Syed Ashif" className="h-full w-full object-cover object-[center_30%]" fetchPriority="high" />
-            </div>
-          </div>
-          <div className="absolute -bottom-6 left-1/2 w-[min(74vw,20rem)] -translate-x-1/2 rounded-brand border border-line bg-white/[0.06] px-4 py-3 shadow-card backdrop-blur-xl sm:left-4 sm:w-auto sm:translate-x-0 sm:px-5 sm:py-4">
-            <p className="text-xs text-zinc-400 sm:text-sm">Focus</p>
-            <p className="text-sm font-semibold text-white sm:text-base">Full Stack Web Apps</p>
-          </div>
-        </motion.div>
+    <section id="home" className="relative scroll-mt-24 px-5 pb-12 pt-32 sm:px-8 lg:px-10">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 border-b border-line pb-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_380px]">
+        <div className="min-w-0">
+        <p className="mb-5 flex max-w-[240px] items-center gap-2 pr-2 text-xs text-zinc-400 sm:max-w-none sm:text-sm"><span className="size-2 shrink-0 rounded-full bg-emerald-500" /> Software Developer / Salem, India</p>
+        <h1 className="text-5xl font-semibold leading-tight text-white sm:text-7xl">{portfolio.name}</h1>
+        <p className="mt-5 max-w-2xl text-2xl font-medium leading-snug text-white sm:text-3xl">Enterprise applications.<br />Connected systems. Practical solutions.</p>
+        <div className="relative mt-5 max-w-xl text-sm font-medium leading-7 text-accent sm:text-base" aria-label={stack}>
+          <span className="invisible" aria-hidden="true">{stack}</span>
+          <span className="absolute inset-0" aria-hidden="true"><span className="motion-reduce:hidden">{stack.slice(0, typed)}</span><span className="hidden motion-reduce:inline">{stack}</span><span className="type-caret motion-reduce:hidden" /></span>
+        </div>
+        <p className="mt-5 max-w-xl leading-7 text-zinc-300">{portfolio.intro}</p>
+        <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+          <a href="#projects" className="primary-action inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold">View Projects <ArrowDownRight size={17} /></a>
+          <a href={portfolio.resume} download className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-line px-5 text-sm font-semibold text-white hover:border-accent"><Download size={17} /> Download Resume</a>
+        </div>
+        </div>
+        <div className="mx-auto w-full max-w-[260px] sm:max-w-[300px] lg:max-w-none">
+          <img src={portfolio.profileImage} alt="Portrait of Syed Ashif" width={1054} height={1492} fetchPriority="high" className="aspect-[1054/1492] w-full rounded-lg border border-line object-cover" />
+        </div>
       </div>
-      <Link to="about" smooth offset={-84} duration={600} aria-label="Scroll to about" className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 cursor-pointer rounded-full border border-line p-3 text-zinc-400 transition hover:text-white md:block">
-        <ArrowDown size={18} />
-      </Link>
+      <div className="mx-auto mt-5 flex max-w-7xl flex-wrap gap-x-6 gap-y-2 text-xs text-zinc-400"><span>3+ years of professional experience</span><span>Sierra Digital Inc</span><span>Web applications & data integration</span></div>
     </section>
   );
 };

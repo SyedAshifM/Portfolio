@@ -5,7 +5,7 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default [
-  { ignores: ['dist'] },
+  { ignores: ['dist', '.portfolio-review'] },
   ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],

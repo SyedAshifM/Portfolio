@@ -17,7 +17,7 @@ export const Hero = () => {
     <section id="home" className="relative scroll-mt-24 px-5 pb-12 pt-32 sm:px-8 lg:px-10">
       <div className="mx-auto grid max-w-7xl items-center gap-10 border-b border-line pb-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16 xl:grid-cols-[minmax(0,1fr)_380px]">
         <div className="min-w-0">
-        <p className="mb-5 flex max-w-[240px] items-center gap-2 pr-2 text-xs text-zinc-400 sm:max-w-none sm:text-sm"><span className="size-2 shrink-0 rounded-full bg-emerald-500" /> Software Developer / Salem, India</p>
+        <p className="mb-5 flex max-w-[240px] items-center gap-2 pr-2 text-xs text-zinc-400 sm:max-w-none sm:text-sm"><span className="size-2 shrink-0 rounded-full bg-emerald-500" /> Software Developer / {portfolio.location}</p>
         <h1 className="text-5xl font-semibold leading-tight text-white sm:text-7xl">{portfolio.name}</h1>
         <p className="mt-5 max-w-2xl text-2xl font-medium leading-snug text-white sm:text-3xl">Enterprise applications.<br />Connected systems. Practical solutions.</p>
         <div className="relative mt-5 max-w-xl text-sm font-medium leading-7 text-accent sm:text-base" aria-label={stack}>

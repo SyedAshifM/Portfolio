@@ -22,7 +22,7 @@ export const portfolio = {
   roleLines: ['Software Developer | Node.js', 'Python | Linux'],
   email: 'syedashif71@gmail.com',
   phone: '+91 9360508926',
-  location: 'Salem, India',
+  location: 'Salem, Tamil Nadu, India',
   linkedin: 'https://www.linkedin.com/in/syed-ashif',
   github: 'https://github.com/SyedAshifM',
   resume: '/SyedAshif%20Resume.pdf',
@@ -33,11 +33,24 @@ export const portfolio = {
     'Software Developer with 3+ years of professional experience building enterprise web applications, ETL and data-integration solutions, and business workflows. Strong frontend experience with React.js, Angular, TypeScript, JavaScript, and Tailwind CSS, plus backend and API work with Node.js, Express.js, Python, FastAPI, SQL databases, Redis, SAP integrations, and cloud deployment environments.',
   highlights: ['3+ Years Experience', 'Full Stack Delivery', 'React & Angular', 'Node.js', 'ETL & Data Migration', 'Cloud Deployment', 'HRMS', 'ORBit AI Migration', 'REST APIs'],
   skills: [
-    { group: 'Frontend', items: ['React.js', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS', 'Tailwind CSS', 'Vite', 'React Hook Form', 'Zod', 'TanStack Query'] },
-    { group: 'Backend', items: ['Node.js', 'Express.js', 'Python', 'FastAPI', 'REST APIs', 'SQLAlchemy', 'Pydantic'] },
-    { group: 'Database', items: ['PostgreSQL', 'MySQL', 'SQL Server', 'SAP HANA Cloud'] },
-    { group: 'Tools / Infrastructure', items: ['Git', 'GitHub', 'Azure DevOps', 'Linux', 'Redis', 'RabbitMQ', 'Docker', 'Nginx', 'PM2', 'Postman'] },
-    { group: 'Cloud & Integration', items: ['SAP BTP', 'Cloud Foundry', 'AWS', 'OData', 'SAP Cloud Connector', 'SAP RFC/BAPI', 'Celery'] },
+    { group: 'Frontend', categories: [
+      { label: 'Languages & frameworks', items: ['React.js', 'Angular', 'TypeScript', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'] },
+      { label: 'State & forms', items: ['Redux Toolkit', 'TanStack Query', 'React Hook Form', 'Zod'] },
+      { label: 'Visualization', items: ['React Flow', 'Recharts'] },
+    ] },
+    { group: 'Backend & Databases', categories: [
+      { label: 'Backend', items: ['Python', 'FastAPI', 'Node.js', 'Express.js', 'SQLAlchemy', 'Pydantic', 'Sequelize'] },
+      { label: 'Databases', items: ['SAP HANA Cloud', 'PostgreSQL', 'SQL Server', 'MySQL'] },
+    ] },
+    { group: 'Data Migration & Integration', categories: [
+      { label: 'Data & migration', items: ['ETL', 'Data Migration', 'Data Mapping', 'Data Transformation', 'Data Cleansing', 'Data Staging', 'Pipeline Processing', 'Apache NiFi'] },
+      { label: 'APIs & SAP connectivity', items: ['REST APIs', 'OData', 'SAP BTP Destinations', 'SAP Cloud Connector', 'SAP RFC/BAPI'] },
+    ] },
+    { group: 'Cloud & Engineering Tools', categories: [
+      { label: 'Cloud & deployment', items: ['SAP BTP', 'Cloud Foundry', 'AWS', 'Docker', 'Nginx'] },
+      { label: 'Processing & infrastructure', items: ['Celery', 'Redis', 'Linux', 'Uvicorn', 'RabbitMQ', 'PM2'] },
+      { label: 'Development tools', items: ['Git', 'Azure DevOps', 'Postman', 'CI/CD'] },
+    ] },
   ],
   experience: [
     {
@@ -72,8 +85,8 @@ export const portfolio = {
       period: 'Apr 2024 - Present',
       contribution: 'Frontend, backend APIs, integrations, and deployment',
       problem: 'Enterprise migrations need configurable connections, consistent field mapping, data quality checks, and visibility into each processing step across SAP and non-SAP systems.',
-      approach: 'Worked on React and TypeScript workflow interfaces alongside FastAPI services. Celery and Redis support long-running processing, while SAP HANA Cloud stores application data. SAP BTP connectivity services and a Java/JCo bridge support access to on-premise SAP systems.',
-      delivery: 'Contributed to frontend and backend deployment on SAP BTP Cloud Foundry and Docker-based AWS environments, including service bindings, environment configuration, application logs, and connectivity troubleshooting.',
+      approach: 'Developed React and TypeScript interfaces for migration projects, connector configuration, field mapping, pipelines, and execution monitoring, using React Hook Form, Zod, TanStack Query, React Flow, and Recharts. Developed REST APIs with Python, FastAPI, SQLAlchemy, and Pydantic. SAP HANA Cloud stores application data, while Celery and Redis handle asynchronous and long-running processing. Worked on AI-assisted source-to-target field mapping with confidence scores and AI data-cleansing workflows for staged migration data.',
+      delivery: 'Deployed the React frontend, FastAPI backend, and Java/JCo bridge on SAP BTP Cloud Foundry, configuring destinations, connectivity services, service bindings, environment variables, and routes. Deployed ORBit using Docker containers in AWS. Supported on-premise SAP RFC/BAPI connectivity through SAP Cloud Connector and BTP Connectivity/Destination services, and troubleshot application, API, database, authentication, runtime, and deployment issues using Git, Linux, and application logs.',
       description:
         'An enterprise data migration and integration platform for SAP and non-SAP systems, supporting migration pipelines, connector configuration, mapping, cleansing, monitoring, and cloud deployment.',
       features: [
@@ -84,7 +97,7 @@ export const portfolio = {
       ],
       details:
         'Built the React and TypeScript frontend for migration projects, connector configuration, field mapping, pipeline management, execution monitoring, and data-processing workflows. Created dynamic forms, data tables, dashboards, visual pipeline interfaces, and reusable components with React Hook Form, Zod, TanStack Query, React Flow, and Recharts. Developed and supported FastAPI services using SQLAlchemy, Pydantic, SAP HANA Cloud, Celery, and Redis. Worked on extraction, staging, transformation, validation, cleansing, loading, SAP BTP Destinations, SAP Cloud Connector, Java/JCo RFC/BAPI communication, AI-assisted field mapping, AI data-cleansing workflows, Docker, AWS, SAP BTP Cloud Foundry deployment, service bindings, runtime configuration, logs, and troubleshooting.',
-      tech: ['React.js', 'TypeScript', 'Python', 'FastAPI', 'SAP HANA Cloud', 'SAP BTP', 'SQLAlchemy', 'Pydantic', 'Celery', 'Redis', 'Cloud Foundry', 'SAP Cloud Connector', 'RFC/BAPI', 'Docker', 'AWS', 'React Hook Form', 'Zod', 'TanStack Query', 'React Flow', 'Recharts'],
+      tech: ['React.js', 'TypeScript', 'Python', 'FastAPI', 'SAP HANA Cloud', 'SAP BTP', 'SQLAlchemy', 'Pydantic', 'Celery', 'Redis', 'Cloud Foundry', 'SAP BTP Destinations', 'SAP Cloud Connector', 'Java/JCo', 'SAP RFC/BAPI', 'Docker', 'AWS', 'React Hook Form', 'Zod', 'TanStack Query', 'React Flow', 'Recharts'],
       github: '',
       live: '',
     },

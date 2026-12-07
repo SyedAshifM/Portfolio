@@ -114,7 +114,7 @@ export const Navbar = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="mx-auto mt-3 max-w-7xl rounded-brand border border-line bg-ink/95 p-5 shadow-card backdrop-blur-2xl lg:hidden"
+            className="mx-auto mt-3 max-h-[calc(100dvh-112px)] max-w-7xl overflow-y-auto overscroll-contain rounded-brand border border-line bg-ink/95 p-5 shadow-card backdrop-blur-2xl lg:hidden"
           >
             <div className="grid gap-2">{navItems.map(navLink)}</div>
             <button
